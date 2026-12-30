@@ -1,6 +1,6 @@
 const flash = sessionStorage.getItem('flash');
 if (flash) {
-    showAlert(flash, 'info');
+    showAlert(flash, flash.startsWith('403') ? 'error' : 'info');
     sessionStorage.removeItem('flash');
 }
 

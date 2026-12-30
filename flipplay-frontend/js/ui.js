@@ -136,32 +136,7 @@ async function logout() {
     location.replace('login.html');
 }
 
-// Halaman 403: sudah login, tapi role-nya tidak boleh membuka halaman ini
-function showForbidden(requiredRole, user) {
-    const home = {
-        user: { href: 'collection.html', text: 'Buka Koleksi Saya' },
-        creator: { href: 'studio.html', text: 'Buka Creator Studio' },
-    }[user.role];
-
-    document.title = 'Akses ditolak | FlipPlay';
-    $('main').replaceChildren(el('section', { className: 'panel forbidden' },
-        el('div', { className: 'forbidden-icon', textContent: '🔒', ariaHidden: 'true' }),
-        el('p', { className: 'forbidden-code', textContent: '403' }),
-        el('h1', { textContent: 'Akses ditolak' }),
-        el('p', { textContent: `Halaman ini khusus akun ${requiredRole}.` }),
-        el('p', { className: 'muted', textContent: `Kamu sedang login sebagai ${user.name} (${user.role}).` }),
-        el('div', { className: 'forbidden-actions' },
-            home && el('a', { className: 'button', href: home.href, textContent: home.text }),
-            el('a', { className: 'button secondary', href: 'index.html', textContent: 'Ke Beranda' })),
-        el('button', {
-            type: 'button',
-            className: 'link',
-            textContent: 'Login dengan akun lain',
-            onclick: (event) => withLoading(event.target, 'Keluar...', logout),
-        })));
-}
-
-// Halaman dengan syarat role. Yang memutuskan boleh atau tidak adalah server
+// Route guard. Yang memutuskan boleh atau tidak adalah server
 async function requireRole(role) {
     if (!session.token) {
         goToLogin('Silakan login dulu.');
@@ -180,8 +155,7 @@ async function requireRole(role) {
         const { data } = await apiFetch('/auth/me');
         // Samakan sesi dengan jawaban server supaya menu atas tidak salah
         session.save({ token: session.token, user: data });
-        renderNav();
-        showForbidden(role, data);
+        goToLogin(`403 Forbidden: halaman tadi khusus akun ${role}. Kamu login sebagai ${data.name} (${data.role}).`);
     } catch (error) {
         showAlert(error.message);
     }
