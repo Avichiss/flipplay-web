@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "FlipPlay - Koleksi User",
+    "description": "Request untuk menambahkan media ke koleksi sendiri (perlu JWT role user) dan memeriksa koleksi user.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    },
+    {
+      "key": "media_id",
+      "value": "1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Tambah media ke koleksi user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"media_id\": {{media_id}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/{{user_id}}/collection",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}",
+            "collection"
+          ]
+        },
+        "description": "Kirim token JWT akun role user yang user_id-nya sama dengan {{user_id}}. Mengembalikan 201 jika berhasil, 401 jika belum login, 403 jika role atau pemilik tidak sesuai, 409 jika media sudah ada, atau 422 jika media_id tidak valid."
+      },
+      "response": []
+    },
+    {
+      "name": "Lihat koleksi user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/users/{{user_id}}/collection",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}",
+            "collection"
+          ]
+        },
+        "description": "Memeriksa media yang sudah tersimpan di koleksi user."
+      },
+      "response": []
+    }
+  ]
+}

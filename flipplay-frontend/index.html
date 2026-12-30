@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda | FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="nav"></nav>
+    <main>
+        <div id="alert" class="alert hidden" role="alert"></div>
+        <h1>Mau nonton apa hari ini?</h1>
+        <form id="filter" class="filter">
+            <input name="search" placeholder="Cari judul">
+            <select name="type">
+                <option value="">Semua jenis</option>
+                <option value="film">Film</option>
+                <option value="series">Series</option>
+                <option value="anime">Anime</option>
+            </select>
+            <button type="submit">Cari</button>
+        </form>
+        <div id="list" class="grid"></div>
+        <div id="pager" class="pager"></div>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
