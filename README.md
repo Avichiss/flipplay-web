@@ -22,8 +22,8 @@ flipplay/
 
 ### 1. Clone
 ```bash
-git clone https://github.com/USERNAME/flipplay.git
-cd flipplay/flipplay-api
+git clone https://github.com/Avichiss/flipplay-web.git
+cd flipplay-web/flipplay-api
 ```
 
 ### 2. Install dependency
