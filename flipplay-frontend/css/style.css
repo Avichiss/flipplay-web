@@ -72,3 +72,13 @@ button:disabled { opacity: .5; cursor: wait; }
     .form-grid { grid-template-columns: 1fr; }
     nav .user { display: none; }
 }
+
+.forbidden { max-width: 460px; margin: 48px auto; text-align: center; overflow-wrap: anywhere; }
+.forbidden p { margin: 6px 0; }
+.forbidden h1 { margin: 4px 0 8px; }
+.forbidden-icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 50%; background: var(--surface-2); font-size: 2rem; }
+.forbidden .forbidden-code { margin: 0; font-size: 3.5rem; font-weight: 800; line-height: 1.1; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.forbidden-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 8px; }
+a.button { padding: 10px 18px; border-radius: 10px; background: var(--gradient); color: #fff; font-weight: 600; text-decoration: none; }
+a.button.secondary { background: var(--surface-2); color: var(--text); }
+button.link { background: none; color: var(--muted); text-decoration: underline; }

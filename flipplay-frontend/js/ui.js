@@ -136,23 +136,56 @@ async function logout() {
     location.replace('login.html');
 }
 
-// Halaman dengan syarat role. Role ditanyakan ke server, bukan hanya percaya localStorage
+// Halaman 403: sudah login, tapi role-nya tidak boleh membuka halaman ini
+function showForbidden(requiredRole, user) {
+    const home = {
+        user: { href: 'collection.html', text: 'Buka Koleksi Saya' },
+        creator: { href: 'studio.html', text: 'Buka Creator Studio' },
+    }[user.role];
+
+    document.title = 'Akses ditolak | FlipPlay';
+    $('main').replaceChildren(el('section', { className: 'panel forbidden' },
+        el('div', { className: 'forbidden-icon', textContent: '🔒', ariaHidden: 'true' }),
+        el('p', { className: 'forbidden-code', textContent: '403' }),
+        el('h1', { textContent: 'Akses ditolak' }),
+        el('p', { textContent: `Halaman ini khusus akun ${requiredRole}.` }),
+        el('p', { className: 'muted', textContent: `Kamu sedang login sebagai ${user.name} (${user.role}).` }),
+        el('div', { className: 'forbidden-actions' },
+            home && el('a', { className: 'button', href: home.href, textContent: home.text }),
+            el('a', { className: 'button secondary', href: 'index.html', textContent: 'Ke Beranda' })),
+        el('button', {
+            type: 'button',
+            className: 'link',
+            textContent: 'Login dengan akun lain',
+            onclick: (event) => withLoading(event.target, 'Keluar...', logout),
+        })));
+}
+
+// Halaman dengan syarat role. Yang memutuskan boleh atau tidak adalah server
 async function requireRole(role) {
     if (!session.token) {
         goToLogin('Silakan login dulu.');
         return false;
     }
     try {
-        const { data } = await apiFetch('/auth/me');
-        if (data.role !== role) {
-            goToLogin(`Halaman itu khusus akun ${role}.`);
-            return false;
-        }
+        await apiFetch(`/${role}/access`); // server membalas 403 kalau role salah
         return true;
     } catch (error) {
-        showAlert(error.message);
-        return false;
+        if (error.status !== 403) {
+            showAlert(error.message);
+            return false;
+        }
     }
+    try {
+        const { data } = await apiFetch('/auth/me');
+        // Samakan sesi dengan jawaban server supaya menu atas tidak salah
+        session.save({ token: session.token, user: data });
+        renderNav();
+        showForbidden(role, data);
+    } catch (error) {
+        showAlert(error.message);
+    }
+    return false;
 }
 
 window.addEventListener('DOMContentLoaded', renderNav);

@@ -3,8 +3,17 @@
 Frontend JavaScript murni untuk FlipPlay API.
 
 ## Menjalankan
-1. Jalankan backend dulu (lihat README di `flipplay-api`): `php artisan serve`
-2. Di folder ini: `php -S 127.0.0.1:5500 / Live Server Langsung`
+1. Jalankan backend dulu (setup awal ada di `README.md` folder utama):
+   ```bash
+   cd flipplay-api
+   php artisan serve
+   ```
+2. Di terminal lain, jalankan frontend:
+   ```bash
+   cd flipplay-frontend
+   php -S 127.0.0.1:5500
+   ```
+   Atau pakai ekstensi **Live Server** di VS Code.
 3. Buka http://127.0.0.1:5500
 
 Alamat API diatur di `js/config.js`.
